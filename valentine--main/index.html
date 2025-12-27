@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>For Zoe 💕</title>
+    <style>
+        html, body {
+            width: 100%;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffb3d9 0%, #ffd9e6 100%);
+            font-family: 'Book Antiqua', 'Garamond', serif;
+            text-align: center;
+            position: relative;
+            transition: background 0.5s ease-in-out;
+            flex-direction: column;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        .container {
+            z-index: 10;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        h1 {
+            color: #e63384;
+            font-size: 2.8em;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        p {
+            font-size: 18px;
+            color: #666;
+            font-weight: 500;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        button {
+            padding: 14px 40px;
+            font-size: 16px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 20;
+            font-weight: bold;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        button:active {
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .button-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 30px;
+            position: relative;
+            z-index: 20;
+            flex-wrap: wrap;
+            width: 100%;
+        }
+        
+        .yes {
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            color: white;
+            min-width: 160px;
+            transition: all 0.2s ease;
+            position: relative;
+            z-index: 20;
+            font-size: 17px;
+            letter-spacing: 0.5px;
+        }
+        
+        .yes:hover {
+            background: linear-gradient(135deg, #ff0080 0%, #ff1493 100%);
+            box-shadow: 0 10px 20px rgba(255, 20, 147, 0.4);
+            transform: translateY(-3px);
+        }
+        
+        .no {
+            background: linear-gradient(135deg, #ff69b4 0%, #ffb3d9 100%);
+            color: white;
+            min-width: 140px;
+            position: fixed;
+            transition: left 0.3s ease-out, top 0.3s ease-out;
+            z-index: 21;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+            bottom: auto;
+            right: auto;
+        }
+        
+        .no:hover {
+            background: linear-gradient(135deg, #ff4da6 0%, #ff69b4 100%);
+            box-shadow: 0 8px 16px rgba(255, 105, 180, 0.4);
+        }
+        
+        .response {
+            font-size: 20px;
+            color: #ff1493;
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 600;
+            animation: slideUp 0.5s ease-out;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px 25px;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+        
+        .love-envelope {
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe6f0 100%);
+            border: 3px solid #ff1493;
+            border-radius: 15px;
+            padding: 45px;
+            max-width: 750px;
+            box-shadow: 0 12px 35px rgba(255, 20, 147, 0.25), inset 0 1px 0 rgba(255,255,255,0.8);
+            position: relative;
+            margin: 20px 0;
+            animation: popIn 0.6s ease-out;
+        }
+        
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.92);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .envelope-icon {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+        }
+        
+        .love-message {
+            color: #333;
+            font-size: 17px;
+            line-height: 1.9;
+            font-family: 'Georgia', serif;
+            text-align: left;
+            margin: 18px 0;
+        }
+        
+        .signature {
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 2px dashed #ff69b4;
+        }
+        
+        .signature-name {
+            color: #ff1493;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 0;
+        }
+        
+        .signature-author {
+            color: #666;
+            font-size: 18px;
+            margin: 8px 0 0 0;
+            font-family: cursive;
+        }
+        
+        .gift-gif {
+            width: 220px;
+            height: auto;
+            margin-top: 30px;
+            animation: bounce 2.5s infinite;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        .thank-you-text {
+            color: #ff1493;
+            font-size: 22px;
+            margin-top: 20px;
+            font-weight: 700;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+        
+        img[alt="kiss.gif"],
+        img[alt="Cat GIF"] {
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.1));
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="kiss.gif" alt="kiss.gif" onerror="this.style.display='none'" style="width: 380px; height: auto; border-radius: 15px;">
+        <h1>For You, Zoe 💕</h1>
+        <p>Quick appreciation message lang to for you,<br>Would you like to open it?</p>
+        <div class="button-container">
+            <button class="yes" id="yesButton" onclick="response('yes')">I Accept ❤️</button>
+            <button class="no" id="noButton" onclick="response('no')">Hmm, Siguro?</button>
+        </div>
+        <div class="response" id="responseMessage"></div>
+    </div>
+
+    <script>
+        let yesButton = document.getElementById('yesButton');
+        let noButton = document.getElementById('noButton');
+        let noClickCount = 0;
+
+        function response(answer) {
+            if (answer === 'yes') {
+                document.body.innerHTML = `
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; text-align: center; padding: 20px; position: relative; z-index: 10; overflow-y: auto;">
+                        <img src="hart.gif" alt="Hart GIF" style="width: 480px; height: auto; margin-bottom: 20px; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.1)); border-radius: 15px;">
+                        
+                        <div class="love-envelope" style="max-height: 60vh; overflow-y: auto;">
+                            <div class="envelope-icon" style="top: 15px;">💌</div>
+                            
+                            <h1 style="color: #ff1493; margin-top: 25px; margin-bottom: 20px; font-size: 36px; font-weight: bold;">
+                                I Love You, Zoe! 💕
+                            </h1>
+                            
+                            <p class="love-message">
+                                <span style="color: #ff1493; font-size: 20px;">✨</span> Dear Zoe, thank you for being the amazing person you are. Kahit medyo nag aaway tayo always, hinding hindi mababawasan love ko sayo baby. Let me take care of you everyday and I will never magsasawang magsabi sayo na I am always here for you. <span style="color: #ff1493; font-size: 20px;">✨</span>
+                            </p>
+                            
+                            <p class="love-message">
+                                Thank you so much dahil super understanding mo as a partner and I am so thankful duon dahil I also have my own issues but you still accept me for who I am. <span style="color: #ff1493; font-size: 18px;">💗</span>
+                            </p>
+                            
+                            <p class="love-message">
+                                I promise to always be here for you and support you in everything you do. You are my everything and I can't wait to spend the rest of my life with you, Zoe. I love you. <span style="color: #ff1493; font-size: 20px;">💕✨</span>
+                            </p>
+                            
+                            <div class="signature">
+                                <p class="signature-name">Forever Yours,</p>
+                                <p class="signature-author">Donn Marco 💝</p>
+                            </div>
+                        </div>
+                        
+                        <img src="dbd.gif" alt="Dbd GIF" class="gift-gif" style="width: 180px; height: auto; margin-top: 15px; border-radius: 10px;">
+                        <p class="thank-you-text" style="margin-top: 10px; font-size: 18px;">Thank you for being you ✨</p>
+                    </div>
+                `;
+                document.body.style.backgroundImage = "none";
+                document.body.style.backgroundColor = '#e6d9f0';
+                document.body.style.overflow = 'hidden';
+            } else {
+                noClickCount++;
+                let newScale = 1 + (noClickCount * 0.35);
+                yesButton.style.transform = `scale(${newScale})`;
+
+                const buttonWidth = 140;
+                const buttonHeight = 50;
+                const marginX = 50;
+                const marginY = 100;
+                const maxX = window.innerWidth - buttonWidth - marginX;
+                const maxY = window.innerHeight - buttonHeight - marginY;
+
+                const randomX = Math.max(marginX, Math.min(Math.floor(Math.random() * (maxX + 1)), maxX));
+                const randomY = Math.max(marginY, Math.min(Math.floor(Math.random() * (maxY + 1)), maxY));
+
+                noButton.style.left = randomX + 'px';
+                noButton.style.top = randomY + 'px';
+
+                const shinPopup = document.createElement('img');
+                shinPopup.src = 'shin.png';
+                const popupX = Math.max(marginX, Math.min(randomX, window.innerWidth - 150 - marginX));
+                const popupY = Math.max(marginY, Math.min(randomY - 180, window.innerHeight - 150 - marginY));
+
+                shinPopup.style.cssText = `
+                    position: fixed;
+                    width: 140px;
+                    height: 140px;
+                    left: ${popupX}px;
+                    top: ${popupY}px;
+                    z-index: 15;
+                    animation: popupFade 1s ease-out forwards;
+                    pointer-events: none;
+                    border-radius: 10px;
+                `;
+                document.body.appendChild(shinPopup);
+
+                if (!document.querySelector('style[data-shin-animation]')) {
+                    const styleSheet = document.createElement('style');
+                    styleSheet.setAttribute('data-shin-animation', 'true');
+                    styleSheet.textContent = `
+                        @keyframes popupFade {
+                            0% { 
+                                opacity: 1; 
+                                transform: scale(1) translateY(0) rotate(0deg);
+                            }
+                            100% { 
+                                opacity: 0; 
+                                transform: scale(0.4) translateY(-60px) rotate(15deg);
+                            }
+                        }
+                    `;
+                    document.head.appendChild(styleSheet);
+                }
+
+                const messages = [
+                    "Bakit No???",
+                    "Ayaw mo po ba? :(",
+                    "Sige na please?",
+                    "Click I agree na po",
+                    "Sige ka magagalit si Shin",
+                    "Wonnie oh Ayaw ako ni Mommy mo",
+                    "Please accept mo na baby ko",
+                ];
+
+                if (noClickCount < messages.length) {
+                    noButton.innerHTML = messages[noClickCount];
+                    document.querySelector('.response').innerHTML = messages[noClickCount];
+                }else {
+                    noButton.style.display = 'none';
+                    yesButton.innerHTML = "THANK YOU, ZOE! 🎉";
+                    yesButton.style.position = 'fixed';
+                    yesButton.style.bottom = '50px';
+                    yesButton.style.left = '50%';
+                    yesButton.style.transform = 'translateX(-50%)';
+                    yesButton.style.padding = '50px 150px';
+                    yesButton.style.fontSize = '48px';
+                    yesButton.style.minWidth = '700px';
+                    yesButton.style.height = '120px';
+                    yesButton.style.borderRadius = '60px';
+                    yesButton.style.lineHeight = '1.2';
+                    document.body.style.backgroundImage = "url('wonnie.png')";
+                    document.body.style.backgroundSize = "cover";
+                    document.body.style.backgroundPosition = "center";
+                    document.body.style.backgroundAttachment = "fixed";
+                }
+            }
+        }
+
+        window.onload = () => {
+            const rect = document.querySelector('.button-container').getBoundingClientRect();
+            noButton.style.left = (rect.left + rect.width / 2 - 70) + 'px';
+            noButton.style.top = (rect.top) + 'px';
+        };
+    </script>
+</body>
+</html>
